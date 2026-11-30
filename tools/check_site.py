@@ -11,7 +11,7 @@ Rules (any failure = STOP, nothing is published):
      equal the file name, only plain .json / .meta / .md entries, no absolute or ".." paths, under 1 MiB.
      The only modified WebUnit Clients that may be in a ZIP are the permitted ones (PERMITTED_CLIENTS: exact package,
      version line and first version, entry name and bytes; bundled with the YamachanWebUnit rights holder's permission
-     as the owner declared: v5.4 on 2026-10-30, v5.5 on 2026-11-04, v5.6 under the same 2026-11-04 declaration, v5.7 confirmed by the owner on 2026-11-30). Any other modified Client entry, name or bytes is
+     as the owner declared: v5.4 on 2026-10-30, v5.5 on 2026-11-04, v5.6 under the same 2026-11-04 declaration, v5.7 confirmed by the owner on 2026-11-30, v5.6 again for 1.1.4 on 2026-11-30). Any other modified Client entry, name or bytes is
      a STOP.
   3. site/index.json equals what this tool builds from the ledger and the ZIPs (so the listing cannot point elsewhere):
      every version URL is inside base_url and every zipSHA256 equals the ledger.
@@ -54,6 +54,8 @@ FORBIDDEN_SHA256 = {'d13b2ce1976d63c035937151cb0ecec71fc3ed9fab9ce820b81abf8828f
 #   v5.7: 1.1.3 and later 1.1.3 versions (the owner confirmed on 2026-11-30, after checking the earlier written
 #         permission, that it covers modifying, bundling and redistributing v5.7 in this public VPM, also in paid /
 #         commercial worlds, with no credit requirement).
+#   v5.6 (1.1.4): 1.1.4 and later 1.1.4 versions ship the same v5.6 bytes again in place of v5.7 (owner's decision on
+#         2026-11-30 after v5.7 froze the screen in an uploaded world; covered by the 2026-11-04 declaration).
 PERMITTED_CLIENTS = [
     {'label': 'v5.4', 'package': 'com.dismoni.yamaplayer.localplaylist', 'from': (1, 1, 0, 'beta', 3),
      'entry': 'WebUnit/Client.dm-v5.4.cs.txt', 'meta': 'WebUnit/Client.dm-v5.4.cs.txt.meta',
@@ -67,6 +69,9 @@ PERMITTED_CLIENTS = [
     {'label': 'v5.7', 'package': 'com.dismoni.yamaplayer.localplaylist', 'from': (1, 1, 3, '~', 0),
      'entry': 'WebUnit/Client.dm-v5.7.cs.txt', 'meta': 'WebUnit/Client.dm-v5.7.cs.txt.meta',
      'sha256': '39a280f328e5cde042093b1015b80496c8972d9c23eca6b87ee541749a33a4cb'},
+    {'label': 'v5.6 (1.1.4)', 'package': 'com.dismoni.yamaplayer.localplaylist', 'from': (1, 1, 4, '~', 0),
+     'entry': 'WebUnit/Client.dm-v5.6.cs.txt', 'meta': 'WebUnit/Client.dm-v5.6.cs.txt.meta',
+     'sha256': '7cd1ed1426485c9f4bae4f1dc5125bfb3a36066750abcf4db83bae518b228d51'},
 ]
 
 

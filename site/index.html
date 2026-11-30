@@ -28,11 +28,23 @@ If the button does nothing, add the URL above as a package listing (repository) 
 
 <h2>パッケージ / Packages</h2>
 <ul>
-<li><strong>DM YamaPlayer Local Playlist</strong>（<code>com.dismoni.yamaplayer.localplaylist</code>）1.0.1-rc.11 / 1.1.0-beta.1 / 1.1.0-beta.2 / 1.1.0-beta.3 / 1.1.0 / 1.1.1 / 1.1.2 / <strong>1.1.3</strong> —YamaPlayer 用のアドオン（無料。正式版 1.1.3・1.1.2・1.1.1・1.1.0 と beta.3 は YamaPlayer 1.5.18・1.5.19、それより前の版は 1.5.18）。YamaPlayer のリポジトリ <code>https://vpm.kwxxw.net/index.json</code> も追加してください。正式版は「プレリリースを表示」がオフでも利用できます。利用規約はパッケージ内の LICENSE.md（日本語が正本）と LICENSE.en.md です。<br>
-Add-on for YamaPlayer (free; stable 1.1.3 / 1.1.2 / 1.1.1 / 1.1.0 and beta.3: YamaPlayer 1.5.18 / 1.5.19, earlier versions: 1.5.18). Also add the YamaPlayer listing above ; the stable versions are available with "Show Pre-Release Packages" off. Terms: LICENSE.md (Japanese, authoritative) and LICENSE.en.md in the package.<br>
+<li><strong>DM YamaPlayer Local Playlist</strong>（<code>com.dismoni.yamaplayer.localplaylist</code>）1.0.1-rc.11 / 1.1.0-beta.1 / 1.1.0-beta.2 / 1.1.0-beta.3 / 1.1.0 / 1.1.1 / 1.1.2 / 1.1.3 / <strong>1.1.4</strong> —YamaPlayer 用のアドオン（無料。正式版 1.1.4・1.1.3・1.1.2・1.1.1・1.1.0 と beta.3 は YamaPlayer 1.5.18・1.5.19、それより前の版は 1.5.18）。YamaPlayer のリポジトリ <code>https://vpm.kwxxw.net/index.json</code> も追加してください。正式版は「プレリリースを表示」がオフでも利用できます。利用規約はパッケージ内の LICENSE.md（日本語が正本）と LICENSE.en.md です。<br>
+Add-on for YamaPlayer (free; stable 1.1.4 / 1.1.3 / 1.1.2 / 1.1.1 / 1.1.0 and beta.3: YamaPlayer 1.5.18 / 1.5.19, earlier versions: 1.5.18). Also add the YamaPlayer listing above ; the stable versions are available with "Show Pre-Release Packages" off. Terms: LICENSE.md (Japanese, authoritative) and LICENSE.en.md in the package.<br>
 1.1.0-beta.2・beta.3 を使う前に、下の「1.1.0-beta.3 について」と「既知の制限」を読んでください。 / Before using 1.1.0-beta.2 or beta.3, read "About 1.1.0-beta.3" and "Known limits" below.</li>
 <li><code>com.dismoni.vpm.publictest</code> 0.0.1 / 0.0.2 — 配布の仕組みを試すための、中身の無いダミーのパッケージです（入れる必要はありません）。<br>
 Empty dummy package from the public test of the distribution setup; no need to install it.</li>
+</ul>
+
+<h2>正式版 1.1.4 / Stable 1.1.4</h2>
+<ul>
+<li>同梱の改変版 WebUnit Client を「DM Modified WebUnit v5.6 (PC)」に戻しました（1.1.2 と同じファイル。YamachanWebUnit の権利者の許可による。パッケージ内の NOTICE.md）。この Client は非公式の改変版で、YamachanWebUnit の作者が動作を保証するものではありません。1.1.3 の v5.7 では、アップロードしたワールドで URL を入力した曲を再生するときに画面が止まりがちだったためです。v5.6 は画面は止まりにくい一方、曲の情報の一部が届かないことがあります。v5.7 は同梱せず、選べません。<br>
+The bundled modified WebUnit Client is "DM Modified WebUnit v5.6 (PC)" again (the same file as 1.1.2; with the permission of the YamachanWebUnit rights holder; see NOTICE.md in the package). It is an unofficial modified version; the YamachanWebUnit author does not guarantee its operation. With v5.7 (1.1.3), playing tracks added by URL often froze the screen in an uploaded world. v5.6 freezes less, but part of a track's information can fail to arrive. v5.7 is not bundled and cannot be chosen.</li>
+<li>更新のしかた：1.1.4 へ更新しただけでは、入っている v5.7 はそのまま残ります。更新のあと PersistentMyList の Inspector で「Update Modified WebUnit」を選ぶと v5.6 になります（前の版は退避します）。新しく導入するときは「WebUnitを選択」で「Install DM Modified WebUnit v5.6」を選んでください。原版を使うときは Official YamachanWebUnit のままにします。ローカルプレイリストの機能と保存データは、そのまま使えます。<br>
+Updating: updating to 1.1.4 alone keeps an installed v5.7. After the update, choose "Update Modified WebUnit" in the PersistentMyList Inspector to switch to v5.6 (the previous file is kept as a backup). For a new install, choose "Install DM Modified WebUnit v5.6" in "Select WebUnit". To use the original WebUnit, keep Official YamachanWebUnit. Local playlists and saved data keep working.</li>
+<li>自動で読み込み直している間は、案内（「読み込み直しています…」）も「もう一度再生」のボタンも出さず、内部だけで処理するようにしました。3 回とも失敗したときだけ案内とボタンを出します。YamaPlayer 自身のエラーの表示は変えていません。1.1.3 の改善のうち v5.7 の Client の中にあったもの（停止・曲の変更のあとに古い要求の残りを送らない処理など）は、v5.6 では効きません。<br>
+While the add-on automatically reloads a track, it no longer shows the notice ("Reloading...") or the "Play again" button; it handles the retry internally. The notice and the button appear only after all three attempts fail. YamaPlayer's own error display is unchanged. The 1.1.3 improvements that were inside the v5.7 Client (for example, not sending the rest of an old request after Stop or a track change) do not apply with v5.6.</li>
+<li>既知の問題（未解決）：WebUnit を通る曲では、再生の開始が遅れる、読み込みに失敗する、曲の情報の一部が届かないことがあります。VRChat や外部のサービスの仕様が変わると動作が変わることがあります。Quest 実機・複数人は未確認です。WebUnit での再生は短い間隔で動画 URL を何度も読み込みます（公式の YamachanWebUnit と同じ方式）。VRChat がこの制限を適用すると、WebUnit での再生ができなくなることがあります。<br>
+Known issues (not resolved): tracks played through WebUnit can start late, fail to load, or lose part of their information. Changes in VRChat or external services can change the behaviour. Quest devices and several people are not verified. WebUnit playback loads video URLs many times at short intervals (the same method as the official YamachanWebUnit); if VRChat enforces its rate limit, WebUnit playback may stop working.</li>
 </ul>
 
 <h2>正式版 1.1.3 / Stable 1.1.3</h2>
